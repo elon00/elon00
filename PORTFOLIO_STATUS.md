@@ -45,10 +45,13 @@ This update adds reproducible evidence from automated checks run on 20 December 
 - **Flagship upgrades (all 6 Selected work repos + `actorx`):**
   - Lean toolchains upgraded from `v4.36.0` to **`leanprover/lean4:v4.37.1`**.
   - Added dual `MIT OR Apache-2.0` license files and private vulnerability reporting `SECURITY.md` policies where missing or unfilled (`pq-rdl-blockchain`, `QARBI`, `solana-ai`, `actorx`).
-  - Replaced legacy stub `rea_inspector.py` / `rsi_engine.py` scripts with **REA v2.1 / RSI v2** static & delta analyzers (Python AST validation catching `ValueError`, comment/string-stripped Lean `sorry` checks, full-repo SHA-256 digests).
-  - Resolved critical/high `npm audit` advisories across `pq-rdl-blockchain`, `QARBI`, `shor-x402`, `Qmoosa-Agentic-Hub`, and `QSui` (**`critical=0, high=0`** on all audited Node lockfiles; `solana-ai` has no dependencies/lockfile).
+  - Replaced legacy stub `rea_inspector.py` / `rsi_engine.py` scripts with **REA v2.2 / RSI v2** static & delta analyzers across all **19** flagship & tier-2 repos (`if: always()` on RSI step, Python `compile()` checks, comment/char-literal-aware Lean `sorry` checks, full-repo SHA-256 digests).
+  - Resolved critical/high `npm audit` advisories across `pq-rdl-blockchain`, `QARBI`, `shor-x402`, `Qmoosa-Agentic-Hub`, `QSui`, and `QmoosaShield` (**`critical=0, high=0`** on all 6 audited Node lockfiles; `solana-ai` has no dependencies/lockfile).
+  - Upgraded **12 additional tier-2 repos** (`plonky`, `lattice`, `entropy`, `actorx-run/gate/kit/lens`, `Qmoosa-RustChain`, `QmoosaShield`, `uhi-icp-protocol`, `qarbi-alphafold-alphatensor-web4`, `Republic-of-Divine-Light`) to Lean `v4.37.1`, dual `MIT OR Apache-2.0` licensing, real `SECURITY.md`, and **REA v2.2**.
+  - Fixed all **8 / 8** canisters in `uhi-icp-protocol` to compile cleanly on `dfx/moc 0.33.1` (`compile-real-canisters: SUCCESS`, `development-tests: SUCCESS`) while preserving the intentional `no-cycle-preflight` mainnet safety gate.
 - **GitHub Pages fixes:**
-  - `QSui` switched from legacy unbuilt `.tsx` serving to a GitHub Actions Vite build workflow (`HTTP=200`, compiled assets verified).
+  - `QSui` and `QmoosaShield` switched from legacy unbuilt `.tsx` serving to GitHub Actions Vite build workflows (`HTTP=200`, compiled assets verified).
+  - `Qmoosa-Agentic-Hub` and `actorx` upgraded from auto-rendered `README.md` Pages to dedicated static landing pages (`HTTP=200`, `md=False`).
   - `pq-rdl-blockchain` and `shor-x402` `index.html` converted from Windows-1252 to valid UTF-8 (`HTTP=200`, no title mojibake).
 
 ## Keeping this guide useful
