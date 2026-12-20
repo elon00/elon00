@@ -1,6 +1,6 @@
 # Portfolio guide
 
-Reviewed: **24 November 2026**
+Reviewed: **20 December 2026** *(prior review: 24 November 2026)*
 
 This guide helps readers navigate selected projects in [Martin Luther's GitHub portfolio](https://github.com/elon00). It is a source-based overview, not a certification of the portfolio.
 
@@ -36,6 +36,20 @@ Repository-defined scores and badges are internal artifacts. Referencing a crypt
 ## Deployment references
 
 The existing [deployment registry](https://github.com/elon00/elon00/blob/main/ledger/SMART_CONTRACT_DEPLOYMENT_REGISTRY.json) contains repository-recorded addresses and network references. Treat it as an index for further verification. Some entries use descriptive text instead of transaction hashes, so its status fields alone are insufficient to establish transaction-level verification.
+
+## 20 December 2026 verification update
+
+This update adds reproducible evidence from automated checks run on 20 December 2026:
+
+- **Portfolio-wide Lean 4.37.1 verification:** [elon00-lean-audit run #50576191036](https://github.com/elon00/elon00-lean-audit/actions/runs/50576191036) compiled and verified **3,264 / 3,264** non-fork repositories across 16 parallel runners with **0 compile errors, 0 `sorry`s, 0 custom axioms, and 0 fetch errors**. *(Note: `formal_proofs/PqcInvariants.lean` verifies algebraic/state identities, not full NIST FIPS 203/204/205 cryptographic security.)*
+- **Flagship upgrades (all 6 Selected work repos + `actorx`):**
+  - Lean toolchains upgraded from `v4.36.0` to **`leanprover/lean4:v4.37.1`**.
+  - Added dual `MIT OR Apache-2.0` license files and private vulnerability reporting `SECURITY.md` policies where missing or unfilled (`pq-rdl-blockchain`, `QARBI`, `solana-ai`, `actorx`).
+  - Replaced legacy stub `rea_inspector.py` / `rsi_engine.py` scripts with **REA v2.1 / RSI v2** static & delta analyzers (Python AST validation catching `ValueError`, comment/string-stripped Lean `sorry` checks, full-repo SHA-256 digests).
+  - Resolved critical/high `npm audit` advisories across `pq-rdl-blockchain`, `QARBI`, `shor-x402`, `Qmoosa-Agentic-Hub`, and `QSui` (**`critical=0, high=0`** on all audited Node lockfiles; `solana-ai` has no dependencies/lockfile).
+- **GitHub Pages fixes:**
+  - `QSui` switched from legacy unbuilt `.tsx` serving to a GitHub Actions Vite build workflow (`HTTP=200`, compiled assets verified).
+  - `pq-rdl-blockchain` and `shor-x402` `index.html` converted from Windows-1252 to valid UTF-8 (`HTTP=200`, no title mojibake).
 
 ## Keeping this guide useful
 
